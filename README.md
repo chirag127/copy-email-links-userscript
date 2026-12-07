@@ -56,6 +56,21 @@ The original is a closed-source MV3 Chrome extension that needs `storage` permis
 
 The script reads `<a href="mailto:…">` hrefs in pages you visit; nothing leaves your machine. No network requests, no telemetry, no analytics. Clipboard write happens via `navigator.clipboard.writeText()` (origin-restricted, requires user gesture — which the click satisfies).
 
+## Run and test
+
+There is no build step, no package manifest and no automated test suite.
+
+- Syntax check: `node --check copy-email-links.user.js` (exits 0 with no output when healthy).
+- Manual test: install in a userscript manager, click a `mailto:` link, then paste.
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `copy-email-links.user.js` | The whole userscript: metadata block, settings, click handler, toast |
+| `okf/` | OKF v0.3 knowledge bundle (architecture, commands, decisions) |
+| `LICENSE` | MIT license |
+
 ## License
 
-MIT. See [LICENSE](../../LICENSE).
+MIT. See [LICENSE](LICENSE).
